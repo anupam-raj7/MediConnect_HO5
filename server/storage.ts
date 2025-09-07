@@ -232,6 +232,7 @@ export class MemStorage implements IStorage {
     const user: User = {
       ...insertUser,
       id,
+      phone: insertUser.phone ?? null,
       createdAt: new Date(),
     };
     this.users.set(id, user);
@@ -271,6 +272,14 @@ export class MemStorage implements IStorage {
     const patient: Patient = {
       ...insertPatient,
       id,
+      userId: insertPatient.userId ?? null,
+      dateOfBirth: insertPatient.dateOfBirth ?? null,
+      gender: insertPatient.gender ?? null,
+      address: insertPatient.address ?? null,
+      emergencyContact: insertPatient.emergencyContact ?? null,
+      insuranceProvider: insertPatient.insuranceProvider ?? null,
+      insurancePolicyNumber: insertPatient.insurancePolicyNumber ?? null,
+      status: insertPatient.status ?? null,
       createdAt: new Date(),
     };
     this.patients.set(id, patient);
@@ -304,6 +313,10 @@ export class MemStorage implements IStorage {
     const doctor: Doctor = {
       ...insertDoctor,
       id,
+      userId: insertDoctor.userId ?? null,
+      speciality: insertDoctor.speciality ?? null,
+      licenseNumber: insertDoctor.licenseNumber ?? null,
+      department: insertDoctor.department ?? null,
       createdAt: new Date(),
     };
     this.doctors.set(id, doctor);
@@ -335,6 +348,10 @@ export class MemStorage implements IStorage {
     const appointment: Appointment = {
       ...insertAppointment,
       id,
+      patientId: insertAppointment.patientId ?? null,
+      doctorId: insertAppointment.doctorId ?? null,
+      status: insertAppointment.status ?? null,
+      notes: insertAppointment.notes ?? null,
       createdAt: new Date(),
     };
     this.appointments.set(id, appointment);
@@ -364,8 +381,8 @@ export class MemStorage implements IStorage {
       ...appointment,
       patientName: patientUser ? `${patientUser.firstName} ${patientUser.lastName}` : undefined,
       doctorName: doctorUser ? `${doctorUser.firstName} ${doctorUser.lastName}` : undefined,
-      patientEmail: patientUser?.email,
-      doctorSpeciality: doctor?.speciality,
+      patientEmail: patientUser?.email || undefined,
+      doctorSpeciality: doctor?.speciality || undefined,
     };
   }
 
@@ -383,6 +400,13 @@ export class MemStorage implements IStorage {
     const record: MedicalRecord = {
       ...insertRecord,
       id,
+      patientId: insertRecord.patientId ?? null,
+      doctorId: insertRecord.doctorId ?? null,
+      appointmentId: insertRecord.appointmentId ?? null,
+      diagnosis: insertRecord.diagnosis ?? null,
+      treatment: insertRecord.treatment ?? null,
+      medications: insertRecord.medications ?? null,
+      notes: insertRecord.notes ?? null,
       createdAt: new Date(),
     };
     this.medicalRecords.set(id, record);
@@ -418,6 +442,12 @@ export class MemStorage implements IStorage {
     const billing: Billing = {
       ...insertBilling,
       id,
+      patientId: insertBilling.patientId ?? null,
+      appointmentId: insertBilling.appointmentId ?? null,
+      status: insertBilling.status ?? null,
+      dueDate: insertBilling.dueDate ?? null,
+      paidDate: insertBilling.paidDate ?? null,
+      paymentMethod: insertBilling.paymentMethod ?? null,
       createdAt: new Date(),
     };
     this.billing.set(id, billing);
@@ -460,6 +490,10 @@ export class MemStorage implements IStorage {
     const communication: Communication = {
       ...insertCommunication,
       id,
+      fromUserId: insertCommunication.fromUserId ?? null,
+      toUserId: insertCommunication.toUserId ?? null,
+      subject: insertCommunication.subject ?? null,
+      isRead: insertCommunication.isRead ?? null,
       createdAt: new Date(),
     };
     this.communications.set(id, communication);
