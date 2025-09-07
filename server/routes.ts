@@ -88,6 +88,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // User routes
+  app.get("/api/users", async (req, res) => {
+    try {
+      const users = await storage.getAllUsers();
+      const usersWithoutPasswords = users.map(user => {
+        const { password: _, ...userResponse } = user;
+        return userResponse;
+      });
+      res.json(usersWithoutPasswords);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  });
+
   app.get("/api/users/:id", async (req, res) => {
     try {
       const user = await storage.getUserWithDetails(req.params.id);
@@ -203,7 +216,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { patientId } = req.query;
       const records = patientId 
         ? await storage.getMedicalRecordsByPatientId(patientId as string)
-        : [];
+        : await storage.getAllMedicalRecords();
       res.json(records);
     } catch (error: any) {
       res.status(500).json({ message: error.message });
@@ -268,6 +281,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Communication routes
+  app.get("/api/communications", async (req, res) => {
+    try {
+      const { userId } = req.query;
+      const communications = userId 
+        ? await storage.getCommunicationsByUserId(userId as string)
+        : await storage.getAllCommunications();
+      res.json(communications);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  });
+
   app.get("/api/communications/:userId", async (req, res) => {
     try {
       const communications = await storage.getCommunicationsByUserId(req.params.userId);
@@ -287,7 +312,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put("/api/communications/:id/read", async (req, res) => {
+  app.patch("/api/communications/:id/read", async (req, res) => {
     try {
       const success = await storage.markCommunicationAsRead(req.params.id);
       if (!success) {

@@ -9,6 +9,11 @@ import Appointments from "@/pages/appointments";
 import Patients from "@/pages/patients";
 import Billing from "@/pages/billing";
 import Analytics from "@/pages/analytics";
+import MedicalRecords from "@/pages/medical-records";
+import MedicalHistory from "@/pages/medical-history";
+import ContactDoctor from "@/pages/contact-doctor";
+import PatientRegistration from "@/pages/patient-registration";
+import Communications from "@/pages/communications";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +25,11 @@ function Router() {
       <Route path="/patients" component={Patients} />
       <Route path="/billing" component={Billing} />
       <Route path="/analytics" component={Analytics} />
+      <Route path="/medical-records" component={MedicalRecords} />
+      <Route path="/medical-history" component={MedicalHistory} />
+      <Route path="/contact-doctor" component={ContactDoctor} />
+      <Route path="/patient-registration" component={PatientRegistration} />
+      <Route path="/communications" component={Communications} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -22,6 +22,7 @@ import { randomUUID } from "crypto";
 export interface IStorage {
   // Users
   getUser(id: string): Promise<User | undefined>;
+  getAllUsers(): Promise<User[]>;
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
   getUserWithDetails(id: string): Promise<UserWithDetails | undefined>;
@@ -50,6 +51,7 @@ export interface IStorage {
 
   // Medical Records
   getMedicalRecord(id: string): Promise<MedicalRecord | undefined>;
+  getAllMedicalRecords(): Promise<MedicalRecord[]>;
   getMedicalRecordsByPatientId(patientId: string): Promise<MedicalRecord[]>;
   createMedicalRecord(record: InsertMedicalRecord): Promise<MedicalRecord>;
   updateMedicalRecord(id: string, record: Partial<MedicalRecord>): Promise<MedicalRecord | undefined>;
@@ -63,6 +65,7 @@ export interface IStorage {
 
   // Communications
   getCommunication(id: string): Promise<Communication | undefined>;
+  getAllCommunications(): Promise<Communication[]>;
   getCommunicationsByUserId(userId: string): Promise<Communication[]>;
   createCommunication(communication: InsertCommunication): Promise<Communication>;
   markCommunicationAsRead(id: string): Promise<boolean>;
@@ -263,6 +266,10 @@ export class MemStorage implements IStorage {
     return Array.from(this.patients.values()).find(p => p.userId === userId);
   }
 
+  async getAllUsers(): Promise<User[]> {
+    return Array.from(this.users.values());
+  }
+
   async getAllPatients(): Promise<Patient[]> {
     return Array.from(this.patients.values());
   }
@@ -391,6 +398,10 @@ export class MemStorage implements IStorage {
     return this.medicalRecords.get(id);
   }
 
+  async getAllMedicalRecords(): Promise<MedicalRecord[]> {
+    return Array.from(this.medicalRecords.values());
+  }
+
   async getMedicalRecordsByPatientId(patientId: string): Promise<MedicalRecord[]> {
     return Array.from(this.medicalRecords.values()).filter(record => record.patientId === patientId);
   }
@@ -477,6 +488,10 @@ export class MemStorage implements IStorage {
   // Communications
   async getCommunication(id: string): Promise<Communication | undefined> {
     return this.communications.get(id);
+  }
+
+  async getAllCommunications(): Promise<Communication[]> {
+    return Array.from(this.communications.values());
   }
 
   async getCommunicationsByUserId(userId: string): Promise<Communication[]> {

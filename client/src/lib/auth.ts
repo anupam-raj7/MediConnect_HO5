@@ -31,3 +31,5 @@ export const useAuthContext = () => {
     logout: () => authStorage.removeUser(),
   };
 };
+
+export const useAuth = useAuthContext;
