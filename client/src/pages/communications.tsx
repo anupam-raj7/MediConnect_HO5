@@ -10,6 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MessageCircle, Plus, Send, Mail, Users, Clock, Search, Eye, EyeOff } from "lucide-react";
+import Navbar from "@/components/layout/navbar";
+import Sidebar from "@/components/layout/sidebar";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -97,7 +99,7 @@ export default function CommunicationsPage() {
       comm.fromUserName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       comm.toUserName?.toLowerCase().includes(searchTerm.toLowerCase());
     
-    const matchesUser = selectedUser === "" || 
+    const matchesUser = selectedUser === "" || selectedUser === "all" || 
       comm.fromUserId === selectedUser || 
       comm.toUserId === selectedUser;
 
@@ -143,7 +145,11 @@ export default function CommunicationsPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <div className="flex">
+        <Sidebar />
+        <div className="flex-1 p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold">Communications</h1>
@@ -324,7 +330,7 @@ export default function CommunicationsPage() {
             <SelectValue placeholder="Filter by user" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All Users</SelectItem>
+            <SelectItem value="all">All Users</SelectItem>
             <div className="font-semibold px-2 py-1 text-sm text-muted-foreground">Doctors</div>
             {doctorUsers.map((doctor: any) => (
               <SelectItem key={doctor.id} value={doctor.id}>
@@ -441,6 +447,8 @@ export default function CommunicationsPage() {
           </div>
         </TabsContent>
       </Tabs>
+        </div>
+      </div>
     </div>
   );
 }

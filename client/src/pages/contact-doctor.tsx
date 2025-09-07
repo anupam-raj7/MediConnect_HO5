@@ -10,6 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { MessageCircle, Plus, Send, User, Clock, Search } from "lucide-react";
+import Navbar from "@/components/layout/navbar";
+import Sidebar from "@/components/layout/sidebar";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -87,7 +89,7 @@ export default function ContactDoctorPage() {
       comm.message?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       comm.doctorName?.toLowerCase().includes(searchTerm.toLowerCase());
     
-    const matchesDoctor = selectedDoctor === "" || 
+    const matchesDoctor = selectedDoctor === "" || selectedDoctor === "all" || 
       comm.fromUserId === selectedDoctor || 
       comm.toUserId === selectedDoctor;
     
@@ -110,7 +112,11 @@ export default function ContactDoctorPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <div className="flex">
+        <Sidebar />
+        <div className="flex-1 p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold">Contact Doctor</h1>
@@ -236,7 +242,7 @@ export default function ContactDoctorPage() {
             <SelectValue placeholder="Filter by doctor" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All Doctors</SelectItem>
+            <SelectItem value="all">All Doctors</SelectItem>
             {doctors.map((doctor: any) => (
               <SelectItem key={doctor.userId} value={doctor.userId}>
                 Dr. {doctor.firstName} {doctor.lastName}
@@ -353,6 +359,8 @@ export default function ContactDoctorPage() {
           </div>
         </CardContent>
       </Card>
+        </div>
+      </div>
     </div>
   );
 }

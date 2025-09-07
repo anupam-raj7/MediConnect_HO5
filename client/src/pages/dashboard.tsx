@@ -393,7 +393,7 @@ export default function Dashboard() {
           {
             icon: FileText,
             label: "View Records",
-            onClick: () => setLocation("/medical-records"),
+            onClick: () => setLocation("/medical-history"),
             color: "text-green-600",
           },
           {
@@ -405,7 +405,7 @@ export default function Dashboard() {
           {
             icon: Phone,
             label: "Contact Doctor",
-            onClick: () => setLocation("/contact"),
+            onClick: () => setLocation("/contact-doctor"),
             color: "text-blue-600",
           },
         ]}
