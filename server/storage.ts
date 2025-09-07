@@ -147,78 +147,8 @@ export class MemStorage implements IStorage {
     };
     this.patients.set(demoPatient.id, demoPatient);
 
-    // Demo appointments
-    const demoAppointments = [
-      {
-        id: "apt-1",
-        patientId: "patient-1",
-        doctorId: "doctor-1", 
-        appointmentDate: "2024-01-15",
-        appointmentTime: "09:00",
-        type: "Consultation",
-        status: "scheduled",
-        notes: "Annual checkup",
-        createdAt: new Date(),
-      },
-      {
-        id: "apt-2",
-        patientId: "patient-1",
-        doctorId: "doctor-1",
-        appointmentDate: "2024-01-15", 
-        appointmentTime: "14:30",
-        type: "Follow-up",
-        status: "checked-in",
-        notes: "Blood pressure follow-up",
-        createdAt: new Date(),
-      }
-    ];
-    demoAppointments.forEach(apt => this.appointments.set(apt.id, apt));
-
-    // Demo medical records
-    const demoRecords = [
-      {
-        id: "record-1",
-        patientId: "patient-1",
-        doctorId: "doctor-1",
-        appointmentId: "apt-1",
-        diagnosis: "Hypertension",
-        treatment: "Prescribed ACE inhibitors",
-        medications: "Lisinopril 10mg daily",
-        notes: "Patient responding well to treatment",
-        visitDate: "2024-01-10",
-        createdAt: new Date(),
-      }
-    ];
-    demoRecords.forEach(record => this.medicalRecords.set(record.id, record));
-
-    // Demo billing
-    const demoBilling = [
-      {
-        id: "bill-1",
-        patientId: "patient-1",
-        appointmentId: "apt-1",
-        amount: "150.00",
-        description: "Annual Consultation",
-        status: "paid",
-        dueDate: "2024-01-20",
-        paidDate: "2024-01-15",
-        paymentMethod: "credit_card",
-        createdAt: new Date(),
-      },
-      {
-        id: "bill-2",
-        patientId: "patient-1", 
-        appointmentId: "apt-2",
-        amount: "75.00",
-        description: "Follow-up Visit",
-        status: "pending",
-        dueDate: "2024-01-25",
-        paidDate: null,
-        paymentMethod: null,
-        createdAt: new Date(),
-      }
-    ];
-    demoBilling.forEach(bill => this.billing.set(bill.id, bill));
+    // Clean start - no demo appointments, medical records, or billing data
+    // Users can create their own data using the functional interface
   }
 
   // Users
