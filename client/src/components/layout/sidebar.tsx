@@ -25,16 +25,16 @@ const menuItems = {
   patient: [
     { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
     { icon: Calendar, label: "My Appointments", path: "/appointments" },
-    { icon: FileText, label: "Medical History", path: "/medical-records" },
+    { icon: FileText, label: "Medical History", path: "/medical-history" },
     { icon: CreditCard, label: "Billing", path: "/billing" },
-    { icon: Phone, label: "Contact Doctor", path: "/contact" },
+    { icon: Phone, label: "Contact Doctor", path: "/contact-doctor" },
   ],
   frontdesk: [
     { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
     { icon: Calendar, label: "Appointments", path: "/appointments" },
     { icon: UserPlus, label: "Patient Registration", path: "/patient-registration" },
     { icon: CreditCard, label: "Billing & Payments", path: "/billing" },
-    { icon: MessageSquare, label: "Communication", path: "/communication" },
+    { icon: MessageSquare, label: "Communications", path: "/communications" },
   ],
 };
 
